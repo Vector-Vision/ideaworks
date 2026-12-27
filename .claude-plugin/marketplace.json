@@ -1,0 +1,12 @@
+{
+  "name": "ideaworks",
+  "description": "Ideaworks - a project idea incubator for Claude and Codex",
+  "owner": { "name": "Ideaworks contributors" },
+  "plugins": [
+    {
+      "name": "ideaworks",
+      "source": "./plugins/ideaworks",
+      "description": "Turn loose ideas into build-ready project briefs in a .backlog folder."
+    }
+  ]
+}

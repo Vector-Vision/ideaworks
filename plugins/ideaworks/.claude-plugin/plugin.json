@@ -1,0 +1,10 @@
+{
+  "name": "ideaworks",
+  "version": "1.0.0",
+  "description": "Project idea incubator: guided brainstorming, competition research, naming, branding, critical review and build-ready project briefs in a .backlog folder.",
+  "author": { "name": "Ideaworks contributors" },
+  "homepage": "https://github.com/Vector-Vision/ideaworks",
+  "repository": "https://github.com/Vector-Vision/ideaworks",
+  "license": "MIT",
+  "keywords": ["brainstorming", "ideas", "backlog", "branding", "naming", "project-definition"]
+}

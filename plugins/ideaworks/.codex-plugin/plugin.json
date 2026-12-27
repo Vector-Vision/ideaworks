@@ -1,0 +1,23 @@
+{
+  "name": "ideaworks",
+  "version": "1.0.0",
+  "description": "Project idea incubator: guided brainstorming, competition research, naming, branding, critical review and build-ready project briefs in a .backlog folder.",
+  "author": { "name": "Ideaworks contributors" },
+  "homepage": "https://github.com/Vector-Vision/ideaworks",
+  "repository": "https://github.com/Vector-Vision/ideaworks",
+  "license": "MIT",
+  "keywords": ["brainstorming", "ideas", "backlog", "branding", "naming", "project-definition"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ideaworks",
+    "shortDescription": "From loose idea to build-ready project brief",
+    "longDescription": "Discuss an idea, check the competition, challenge the concept, pick a name, create a brand and save it all as a project in your own .backlog folder, with a prompt ready for a coding agent.",
+    "developerName": "Ideaworks contributors",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Set up my idea backlog", "I have an idea for an app, let's discuss it"],
+    "brandColor": "#1E1A3C",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

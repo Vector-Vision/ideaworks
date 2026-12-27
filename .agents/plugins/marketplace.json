@@ -1,0 +1,12 @@
+{
+  "name": "ideaworks",
+  "interface": { "displayName": "Ideaworks" },
+  "plugins": [
+    {
+      "name": "ideaworks",
+      "source": { "source": "local", "path": "./plugins/ideaworks" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

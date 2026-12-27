@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "codeCommentLanguage": "en",
+  "docsLanguage": "en",
+  "readmeLanguages": ["en"],
+  "appNameLanguage": "en",
+  "defaultVisibility": "ask",
+  "defaultLicense": "MIT",
+  "platforms": [],
+  "stack": [],
+  "relatedProjects": []
+}
