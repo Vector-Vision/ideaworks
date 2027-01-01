@@ -6,6 +6,7 @@
   "readmeLanguages": ["en"],
   "appNameLanguage": "en",
   "defaultVisibility": "ask",
+  "defaultLevel": "ask",
   "defaultLicense": "MIT",
   "platforms": [],
   "stack": [],

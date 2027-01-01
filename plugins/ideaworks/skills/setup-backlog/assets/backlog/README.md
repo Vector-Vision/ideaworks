@@ -17,4 +17,5 @@ An incubator for ideas. Each project has its own `kebab-case` folder. Rules: [`A
 | 🎨 Design | Brand or mockup done |
 | 🚀 Ready | Build prompt done |
 | 🏗️ In development | Repository exists |
+| ✅ Released | Version released, with its number |
 | ⏸️ Postponed / ❌ Rejected | Reason in the project's `notes.md` |

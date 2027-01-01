@@ -25,6 +25,7 @@ If several candidates exist, or the configured path is missing, tell the user an
 | `readmeLanguages` | README and user guides | `["en"]` |
 | `appNameLanguage` | Language of name proposals | `en` |
 | `defaultVisibility` | `public`, `private` or `ask` | `ask` |
+| `defaultLevel` | `personal`, `public`, `commercial` or `ask` | `ask` |
 | `defaultLicense` | Licence for public projects | `MIT` |
 | `platforms`, `stack`, `relatedProjects` | Optional context, so the same questions are not asked again | `[]` |
 

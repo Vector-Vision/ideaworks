@@ -4,7 +4,7 @@
 
 ## 2. Problem
 
-## 3. Goals and success criteria
+## 3. Goals, benefit and success criteria
 
 | Goal | Measure | Target (proposal) |
 |---|---|---|
@@ -21,27 +21,36 @@
 | Priority | Feature | Version |
 |---|---|---|
 
-## 7. How it works
+## 7. The result
 
-## 8. Technology and architecture
+| Topic | Answer |
+|---|---|
+| Form (desktop, web, service, script...) | |
+| Contents | |
+| Inputs and outputs | |
+| API | |
+
+## 8. How it works
+
+## 9. Technology and architecture
 
 | Part | Build or adopt | Reason |
 |---|---|---|
 
-## 9. MVP scope
+## 10. MVP scope
 
 **Out of scope:**
 
-## 10. Competition and differentiation
+## 11. Competition and differentiation
 
 | Tool | What it does | Overlap | Source |
 |---|---|---|---|
 
-## 11. Risks and limits
+## 12. Risks and limits
 
 | Risk | Impact | Mitigation |
 |---|---|---|
 
-## 12. Open questions
+## 13. Open questions
 
-## 13. Sources
+## 14. Sources
