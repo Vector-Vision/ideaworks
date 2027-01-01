@@ -27,14 +27,15 @@ Skip what the project level does not need, and say so.
 | **Date** | YYYY-MM-DD |
 | **Level** | Personal / Public / Commercial |
 | **Reviewed** | <path, commit> |
+| **Compared with** | <definition, or the documentation> |
 | **Recommendation** | <one of three> |
 
 ## Summary
 Two or three sentences.
 
 ## Findings
-| ID | Priority | Area | Finding | Where | Recommended fix |
-|---|---|---|---|---|---|
+| ID | Priority | Area | Finding | Where | Verified | Recommended fix |
+|---|---|---|---|---|---|---|
 
 ## Automatic checks
 | Check | Result |
@@ -44,4 +45,4 @@ Two or three sentences.
 ## User's decision
 ```
 
-**Priorities:** P1 = fix before release (security hole, data loss, breach of a licence, main function does not work) · P2 = fix soon · P3 = improvement.
+**Priorities:** P1 = fix before release (security hole, loss or leak of data, a broken promise users rely on for safety, breach of a licence, main function does not work) · P2 = fix soon · P3 = improvement.

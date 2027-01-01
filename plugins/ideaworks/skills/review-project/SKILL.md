@@ -17,16 +17,18 @@ If it is not clear which gate is meant: no code yet means the design gate, exist
 
 ## Gate 2: release
 
-1. Ask for the path to the code and the version, if they are not known. Note the commit, so it is clear what was reviewed.
-2. **Automatic checks.** Offer the project's own tests and linter, a dependency audit and a secret scan, if the tools are available. They run or download code: show the commands and ask first, and do not run code from a source the user does not trust. List what was not run.
-3. Start the reviewers in parallel. Give each the path, the definition and the results of the automatic checks, but not the other reviewers' opinions:
+1. Ask for the path to the code and the version, if they are not known. Note the commit and any uncommitted changes, so it is clear what was reviewed.
+   - **No project in the backlog, or no definition?** Review anyway. Take the README and documentation as the statement of what the program promises, say so in the report, and propose a level from how it is distributed.
+   - **Large code base?** Say beforehand that three reviewers read a lot and use a noticeable part of the user's limit. Offer a smaller scope. For a later version, review what changed since the last reviewed commit.
+2. **Automatic checks.** Offer the project's own tests and linter, a dependency audit and a secret scan, if the tools are available. They run or download code: show the commands and ask first, and do not run code from a source the user does not trust. Work in a copy if a check writes files. List what was not run, including tests that were skipped.
+3. Start the reviewers in parallel. Give each the path, the definition, the results of the automatic checks and the priorities from `references/checklists.md`, but not the other reviewers' opinions:
    - `code-reviewer`: quality of the code and whether it matches the definition
    - `security-reviewer`: vulnerabilities, backdoors, dependencies
    - `app-auditor`: personal data, logging, licences, distribution and maintenance
-4. Verify every P1 finding in the code before reporting it. Merge duplicates.
+4. **Verify every P1 finding** in the code before reporting it, and reproduce it in a copy where that is safe. Mark each as *reproduced*, *confirmed in the code* or *suspected*. Correct the priority if it does not match the definition. Merge duplicates.
 5. Check `06-measurement.md`. If the result has not been evaluated, offer `measure-project`.
 6. Report with `references/checklists.md`, part "Report". Recommend: **release / release with reservations / do not release yet**.
-7. Save it to `reviews/YYYY-MM-DD-<version>.md` in the backlog project. **Do not put unfixed vulnerabilities into a public repository.**
+7. Save it to `reviews/YYYY-MM-DD-<version>.md` in the backlog project. If the project is not in the backlog, give the report in the conversation and ask where to save it. **Do not put unfixed vulnerabilities into a public repository.**
 
 ## After the report
 
