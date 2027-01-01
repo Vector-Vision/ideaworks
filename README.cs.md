@@ -17,6 +17,9 @@ Máte nápad na aplikaci nebo nástroj a chcete zjistit, jestli stojí za to, d�
 5. Pokud chcete, dostanete **logo, ikonu a banner**.
 6. Výsledek se uloží do vaší složky **`.backlog`**: definice, rozhodnutí a **prompt pro agenta, který projekt postaví**.
 
+7. Agent navrhne, **jak změřit přínos**, podle toho, co a proč vzniká.
+8. Před vydáním nezávislí agenti **zkontrolují kód, jeho bezpečnost i aplikaci jako celek**.
+
 O každém kroku rozhodujete vy a bez vašeho souhlasu se nic neuloží. Ideaworks odpovídá ve vašem jazyce.
 
 ## Co potřebujete
@@ -67,6 +70,22 @@ Plugin se zeptá, kde má složka být, v jakém jazyce mají být soubory a jes
 
 **4. Předejte ho dál.** Až bude projekt definovaný, napište „Připrav prompt“. Potom otevřete novou relaci v prázdné složce a dejte agentovi obsah souboru `05-build-prompt.md`.
 
+**5. Před vydáním výsledek zkontrolujte.** Otevřete relaci, která kód nepsala, a napište:
+
+> Zkontroluj projekt před vydáním
+
+Kontroly jen doporučují. O vydání rozhodujete vy a plugin zapíše váš důvod.
+
+## Úrovně projektu
+
+Aby malý skript neprocházel stejným procesem jako aplikace na prodej, má každý projekt svou úroveň. Zvolíte ji při založení a později ji můžete změnit.
+
+| Úroveň | Pro koho | Co se očekává |
+|---|---|---|
+| **Osobní** (Personal) | Pro vás a pár známých | Stručná definice, 1–3 měření, základní kontrola |
+| **Veřejný** (Public) | Zveřejněný zdarma nebo používaný v organizaci | Navíc distribuce, údržba a všechny kontroly |
+| **Komerční** (Commercial) | Na prodej nebo součást placené práce | Navíc výchozí stav, podpis a ukončení podpory |
+
 ## Nastavení
 
 ### Kde backlog leží
@@ -105,6 +124,7 @@ Upravte soubor `ideaworks.json` v backlogu, nebo jen řekněte, co chcete změni
 | `codeCommentLanguage` | Jazyk komentářů v kódu | `en` |
 | `appNameLanguage` | Jazyk navrhovaných názvů | `en` |
 | `defaultVisibility` | `public`, `private` nebo `ask` (zeptat se) | `ask` |
+| `defaultLevel` | `personal`, `public`, `commercial` nebo `ask` (zeptat se) | `ask` |
 | `defaultLicense` | Licence veřejných projektů | `MIT` |
 | `platforms`, `stack`, `relatedProjects` | Co používáte, aby se plugin neptal znovu | `[]` |
 
@@ -126,9 +146,11 @@ Popište to vlastními slovy, nebo skill zavolejte přímo: `/ideaworks:new-idea
 | `create-project` | „Založ projekt“ | Uloží nápad jako projekt |
 | `name-ideas` | „Navrhni názvy“ | Navrhne 9 názvů a vybraný ověří |
 | `brand` | „Udělej logo a ikonu“ | Vytvoří logo, ikonu a banner |
+| `measure-project` | „Navrhni měření“, „Vyhodnoť výsledek“ | Navrhne měření, později vyhodnotí výsledek |
+| `review-project` | „Je projekt připravený k vývoji?“, „Zkontroluj projekt před vydáním“ | Zkontroluje návrh před vývojem nebo hotovou aplikaci před vydáním |
 | `idea-backlog` | „Co mám v backlogu?“ | Pracuje s existujícími projekty, připraví prompt |
 
-Cestou pomáhají čtyři specialisté:
+Cestou pomáhá osm specialistů:
 
 | Role | Úkol |
 |---|---|
@@ -136,6 +158,10 @@ Cestou pomáhají čtyři specialisté:
 | `name-checker` | Hledá kolize názvu na webu, GitHubu a v registrech balíčků |
 | `brand-designer` | Nezávisle posoudí logo, ikonu a banner |
 | `devils-advocate` | Hledá slabá místa a vydá verdikt |
+| `measurement-designer` | Navrhne měření podle účelu projektu |
+| `code-reviewer` | Posoudí kvalitu kódu a shodu se zadáním |
+| `security-reviewer` | Hledá zranitelnosti, skrytý přístup a uniklé tajné údaje |
+| `app-auditor` | Zkontroluje osobní údaje, logování, licence a údržbu |
 
 V Claude Code jsou to agenti pluginu. V Codexu skilly spustí obecného subagenta se stejnými instrukcemi, proto je v seznamu agentů neuvidíte.
 
@@ -154,11 +180,18 @@ V Claude Code jsou to agenti pluginu. V Codexu skilly spustí obecného subagent
     ├── 03-github.md       viditelnost, licence, struktura
     ├── 04-design.md       směr designu
     ├── 05-build-prompt.md prompt pro programovacího agenta
+    ├── 06-measurement.md  co měřit a výsledky
+    ├── 07-distribution.md uživatelé, instalace, údržba
     ├── notes.md           rozhodnutí s daty
+    ├── reviews/           protokoly z kontrol (volitelné)
     └── brand/             logo, ikona, banner (volitelné)
 ```
 
 [Výchozí strukturu](plugins/ideaworks/skills/setup-backlog/assets/backlog) můžete zkopírovat i ručně. Názvy souborů jsou anglicky, obsah ve vámi nastaveném jazyce. Backlog, který už máte, si své názvy souborů ponechá.
+
+## Co kontroly neumějí
+
+Kontrolu provádějí agenti AI. Najdou hodně problémů, ale ne všechny, takže „nenalezeno“ neznamená „není tam“. Kontrola nenahrazuje penetrační test, certifikaci ISO ani právní poradenství. U komerční aplikace nebo aplikace s citlivými údaji si důležité části nechte ověřit odborníkem.
 
 ## Aktualizace a odebrání
 
@@ -167,7 +200,7 @@ V Claude Code jsou to agenti pluginu. V Codexu skilly spustí obecného subagent
 | **Aktualizace** | `claude plugin marketplace update ideaworks`<br>`claude plugin update ideaworks@ideaworks` | `codex plugin marketplace upgrade ideaworks`<br>`codex plugin add ideaworks@ideaworks` |
 | **Odebrání** | `claude plugin uninstall ideaworks@ideaworks` | `codex plugin remove ideaworks@ideaworks` |
 
-Odebráním pluginu o svůj backlog nepřijdete.
+Backlog funguje i po aktualizaci. Nové soubory, například `06-measurement.md`, se do starších projektů doplní, až budou potřeba. Odebráním pluginu o svůj backlog nepřijdete.
 
 ## Řešení potíží
 

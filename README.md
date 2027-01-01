@@ -17,6 +17,9 @@ You have an idea for an app or a tool, and you want to know whether it is worth 
 5. If you want, you get a **logo, icon and banner**.
 6. The result is saved to your own **`.backlog`** folder, with a definition, decisions and a **prompt for the agent that will build it**.
 
+7. An agent designs **how to measure the benefit**, based on what you are building and why.
+8. Before release, independent agents **review the code, its security and the app as a whole**.
+
 You decide at every step, and nothing is saved until you agree. Ideaworks replies in your language.
 
 ## What you need
@@ -67,6 +70,22 @@ The plugin asks where the folder should be, which language its files should use 
 
 **4. Hand it over.** Once the project is defined, write "Write the build prompt". Then open a new session in an empty folder and give the agent the content of `05-build-prompt.md`.
 
+**5. Check the result before release.** Open a session that did not write the code and write:
+
+> Review the project before release
+
+The reviews only advise. You decide whether to release, and the plugin records your reason.
+
+## Project levels
+
+So that a small script does not go through the same process as a product for sale, every project has a level. You choose it when the project is created and can change it later.
+
+| Level | For whom | What is expected |
+|---|---|---|
+| **Personal** | You and a few people you know | Short definition, 1-3 measures, basic review |
+| **Public** | Published free of charge, or used in an organization | Also distribution, maintenance and all reviews |
+| **Commercial** | Sold, or part of paid work | Also a baseline, signing and end of support |
+
 ## Settings
 
 ### Where the backlog is
@@ -105,6 +124,7 @@ Edit `ideaworks.json` in the backlog, or just say what you want to change.
 | `codeCommentLanguage` | Language of code comments | `en` |
 | `appNameLanguage` | Language of proposed names | `en` |
 | `defaultVisibility` | `public`, `private` or `ask` | `ask` |
+| `defaultLevel` | `personal`, `public`, `commercial` or `ask` | `ask` |
 | `defaultLicense` | Licence for public projects | `MIT` |
 | `platforms`, `stack`, `relatedProjects` | What you use, so you are not asked again | `[]` |
 
@@ -124,9 +144,11 @@ Describe it in your own words, or call a skill directly: `/ideaworks:new-idea` i
 | `create-project` | "Create the project" | Saves the idea as a project |
 | `name-ideas` | "Suggest names" | Proposes 9 names, checks the one you choose |
 | `brand` | "Make a logo and an icon" | Creates a logo, icon and banner |
+| `measure-project` | "How do we measure it?", "Did it help?" | Designs the measurement, later evaluates the result |
+| `review-project` | "Is it ready to build?", "Can we release it?" | Reviews the design before development, or the finished app before release |
 | `idea-backlog` | "What is in my backlog?" | Works with existing projects, writes the build prompt |
 
-Four specialists help along the way:
+Eight specialists help along the way:
 
 | Role | Task |
 |---|---|
@@ -134,6 +156,10 @@ Four specialists help along the way:
 | `name-checker` | Looks for name collisions on the web, GitHub and in package registries |
 | `brand-designer` | Reviews the logo, icon and banner independently |
 | `devils-advocate` | Looks for weak spots and gives a verdict |
+| `measurement-designer` | Designs measures from the purpose of the project |
+| `code-reviewer` | Reviews code quality and the match with the definition |
+| `security-reviewer` | Looks for vulnerabilities, hidden access and leaked secrets |
+| `app-auditor` | Checks personal data, logging, licences and maintenance |
 
 In Claude Code they are plugin agents. In Codex the skills start a general subagent with the same instructions, so you will not see them in a list of agents.
 
@@ -152,11 +178,18 @@ In Claude Code they are plugin agents. In Codex the skills start a general subag
     ├── 03-github.md       visibility, licence, structure
     ├── 04-design.md       design direction
     ├── 05-build-prompt.md prompt for a coding agent
+    ├── 06-measurement.md  what to measure, and the results
+    ├── 07-distribution.md users, installation, maintenance
     ├── notes.md           decisions with dates
+    ├── reviews/           review reports (optional)
     └── brand/             logo, icon, banner (optional)
 ```
 
 You can also [copy the starter structure](plugins/ideaworks/skills/setup-backlog/assets/backlog) by hand. A backlog you already have keeps its file names.
+
+## What the reviews cannot do
+
+The reviewers are AI agents. They find many problems but not all of them, so "not found" does not mean "not there". A review is not a penetration test, an ISO certification or legal advice. For a commercial app, or one with sensitive data, have the important parts checked by an expert.
 
 ## Update and removal
 
@@ -165,7 +198,7 @@ You can also [copy the starter structure](plugins/ideaworks/skills/setup-backlog
 | **Update** | `claude plugin marketplace update ideaworks`<br>`claude plugin update ideaworks@ideaworks` | `codex plugin marketplace upgrade ideaworks`<br>`codex plugin add ideaworks@ideaworks` |
 | **Remove** | `claude plugin uninstall ideaworks@ideaworks` | `codex plugin remove ideaworks@ideaworks` |
 
-Removing the plugin does not delete your backlog.
+Your backlog keeps working after an update. New files, such as `06-measurement.md`, are added to older projects only when needed. Removing the plugin does not delete your backlog.
 
 ## Troubleshooting
 

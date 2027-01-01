@@ -7,5 +7,6 @@ This folder holds **future projects**; it is not a place for development. Develo
 - Update the status in the project card and in the root `README.md`.
 - Mark assumptions as a proposal or an open question, never as fact.
 - Log decisions in `notes.md` as `YYYY-MM-DD - decision - reason`.
+- Every project has a level in its card: Personal, Public or Commercial. Reviews are advisory; record why a finding was accepted.
 - Logos and icons must be original.
 - No passwords, keys, tokens or customer data.

@@ -7,8 +7,8 @@ description: "Rules for running an idea backlog: how to discuss project ideas an
 
 The backlog folder (by default `.backlog`) is an incubator. Ideas are discussed first. When a discussion produces something worth building, it becomes a **project folder**: a package ready to hand to a coding agent.
 
-Related skills: `setup-backlog`, `new-idea`, `summarize-idea`, `create-project`, `name-ideas`, `brand`.
-Specialist roles: `competition-scout`, `name-checker`, `brand-designer`, `devils-advocate`. Before using one, read `references/running-roles.md`.
+Related skills: `setup-backlog`, `new-idea`, `summarize-idea`, `create-project`, `name-ideas`, `brand`, `measure-project`, `review-project`.
+Specialist roles: `competition-scout`, `name-checker`, `brand-designer`, `devils-advocate`, `measurement-designer`, `code-reviewer`, `security-reviewer`, `app-auditor`. Before using one, read `references/running-roles.md`.
 
 ## Find the backlog and its settings
 
@@ -46,7 +46,10 @@ Reply in the user's language. Write project files in the `language` set in the b
     ├── 03-github.md      visibility, licence, structure, languages, CI
     ├── 04-design.md      direction, colours, typography, plan of design outputs
     ├── 05-build-prompt.md  see references/build-prompt.md
+    ├── 06-measurement.md what to measure, baseline, results, see measure-project
+    ├── 07-distribution.md  users, installer, signing, maintenance, life cycle
     ├── notes.md          discussion summary and dated decisions
+    ├── reviews/          optional, reports from review-project
     ├── mockup/index.html optional clickable mockup
     └── brand/            optional, see the brand skill
 ```
@@ -54,6 +57,10 @@ Reply in the user's language. Write project files in the `language` set in the b
 - Project folders use a `kebab-case` slug. Folders starting with `_` or `.` are not projects.
 - Minimum for a new project: `README.md`, `01-definition.md`, `notes.md`.
 - If an existing backlog uses other file names or another language, **keep its convention**. Do not rename the user's files.
+
+## Project level
+
+Every project has a level in its card: **Personal**, **Public** or **Commercial**. It decides how much is needed, see `references/levels.md`. Projects created before levels existed get one when it first matters; ask, do not guess.
 
 ## Statuses
 
@@ -65,6 +72,7 @@ Reply in the user's language. Write project files in the `language` set in the b
 | 🎨 Design | Brand or mockup done |
 | 🚀 Ready | Build prompt done |
 | 🏗️ In development | Repository exists (link it) |
+| ✅ Released | Version released; add the version number, for example `✅ Released 1.0.0` |
 | ⏸️ Postponed / ❌ Rejected | Reason in `notes.md` |
 
 Update the status in the project card **and** in the root `README.md`.
@@ -84,7 +92,7 @@ These criteria come before `defaultVisibility` in the settings. If they conflict
 ## When to do design
 
 - **Brand** only for a standalone app, right after the name is chosen. A module uses its host's brand.
-- **Mockup**: for a module, once the option is chosen; for a standalone app, after the brand; for a tool without UI, not until a UI phase.
+- **Mockup**: a clickable mockup is the visual basis for anything with a UI, so make it before the build prompt: for a module once the option is chosen, for a standalone app after the brand. A tool without UI does not need one.
 - Record outputs that wait for a decision in `04-design.md` and in the card under "Do not forget".
 
 ## Rules
@@ -93,4 +101,6 @@ These criteria come before `defaultVisibility` in the settings. If they conflict
 - After each decision update **every affected file**.
 - Read a file before changing it. Never delete a project without an explicit request.
 - Never put passwords, keys, tokens or customer data into the backlog.
+- Reviews are **advisory**. The user may continue despite any finding; record the decision and the reason in `notes.md`.
+- "Released" belongs to one version. A later version needs its own review.
 - Finish with a short summary of what changed and one next step.
