@@ -7,6 +7,8 @@ description: "Run an advisory quality gate on a project: a design review before 
 
 Two gates. Both are **advisory**: they report and recommend, the user decides. Scope depends on the project level (`../idea-backlog/references/levels.md`). Roles are started as described in `../idea-backlog/references/running-roles.md`.
 
+**Before either gate, find the project in the backlog.** The review often runs in the development repository, while the definition lives elsewhere. Follow `../idea-backlog/references/locating-the-backlog.md`, match the project by its name or the repository in its card, and ask if it is not clear. Read its card, level, definition, measurement plan and distribution file, and the settings in `ideaworks.json`. This folder is also where the report and the status go.
+
 If it is not clear which gate is meant: no code yet means the design gate, existing code means the release gate.
 
 ## Gate 1: design, before development
